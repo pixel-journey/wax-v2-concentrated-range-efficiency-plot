@@ -8,3 +8,8 @@ export function inRangeBps(inRangeSec: number, windowSec: number): { bps: number
   if (!Number.isInteger(inRangeSec) || inRangeSec < 0 || inRangeSec > windowSec) throw new Error("inRangeSec must be an integer from 0 to the window");
   return { bps: Math.floor((inRangeSec * 10_000) / windowSec) };
 }
+
+/** True when every second of the window was in range (10000 bps). */
+export function isFullWindow(inRangeSec: number, windowSec: number): boolean {
+  return inRangeBps(inRangeSec, windowSec).bps === 10_000;
+}
