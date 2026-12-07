@@ -13,3 +13,8 @@ export function inRangeBps(inRangeSec: number, windowSec: number): { bps: number
 export function isFullWindow(inRangeSec: number, windowSec: number): boolean {
   return inRangeBps(inRangeSec, windowSec).bps === 10_000;
 }
+
+/** True when no second of the window was in range (0 bps). */
+export function isZeroWindow(inRangeSec: number, windowSec: number): boolean {
+  return inRangeBps(inRangeSec, windowSec).bps === 0;
+}
