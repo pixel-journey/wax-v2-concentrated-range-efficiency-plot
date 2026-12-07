@@ -18,3 +18,9 @@ export function isFullWindow(inRangeSec: number, windowSec: number): boolean {
 export function isZeroWindow(inRangeSec: number, windowSec: number): boolean {
   return inRangeBps(inRangeSec, windowSec).bps === 0;
 }
+
+/** True when some but not all of the window was in range. */
+export function isPartialWindow(inRangeSec: number, windowSec: number): boolean {
+  const bps = inRangeBps(inRangeSec, windowSec).bps;
+  return bps > 0 && bps < 10_000;
+}
